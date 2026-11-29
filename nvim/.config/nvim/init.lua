@@ -198,7 +198,7 @@ require("lazy").setup({
     priority = 1000,
     opts = {
       style = "modus_operandi",
-      variants = { modus_operandi = "tinted" },
+      variants = { modus_operandi = "default" },
       transparent = false,
       styles = { comments = {}, keywords = {} },
     },
@@ -216,8 +216,8 @@ require("lazy").setup({
 -- ============================================================================
 vim.g.material_style = "oceanic"
 vim.g.seoul256_srgb = 1 -- use standard xterm hex values so bg matches terminal
-vim.o.background = "dark"
-vim.cmd.colorscheme("iceberg")
+vim.o.background = "light"
+vim.cmd.colorscheme("modus")
 
 -- ============================================================================
 -- Keymaps
