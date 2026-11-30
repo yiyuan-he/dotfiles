@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import plistlib
 import re
 import shutil
 import stat
@@ -259,11 +260,35 @@ def update_hunk(path, scheme, theme, colors, mode, label, palette_path):
         print(f"Updated Hunk theme: {name}")
 
 
-def update_rex(name, mode, palette_path):
+def rex_imported_theme_id(palette_path, mode):
+    # Rex's name action uses fuzzy matching. Match the saved import by filename
+    # and appearance so similarly named variants cannot win.
+    prefs = Path.home() / "Library/Preferences/com.superlogical.rex.plist"
+    try:
+        with prefs.open("rb") as file:
+            stored = plistlib.load(file)
+    except FileNotFoundError:
+        return None
+    for theme in json.loads(stored.get("Workspace.customThemes", b"[]")):
+        source = theme.get("source", {}).get("ghosttyFile", {})
+        if source.get("fileName") == palette_path.name and theme.get("appearance") == mode:
+            return theme["id"]
+    return None
+
+
+def update_rex(name, mode, palette_path, *, exact=False):
     rex = shutil.which("rex")
     if not rex:
         print("Rex theme skipped: rex CLI unavailable", file=sys.stderr)
         return
+
+    selection = ("client.theme.change", f"name={name}")
+    if exact:
+        if not palette_path:
+            print(f"Rex theme skipped: no Ghostty palette file for {name}", file=sys.stderr)
+            return
+        theme_id = rex_imported_theme_id(palette_path, mode)
+        selection = (f"client.setting.themes.{mode}.palette", f"value={theme_id}") if theme_id else None
 
     def action(command, argument):
         return subprocess.run(
@@ -277,11 +302,12 @@ def update_rex(name, mode, palette_path):
     if result.returncode:
         print(f"Rex theme skipped: {(result.stderr or result.stdout).strip()}", file=sys.stderr)
         return
-    result = action("client.theme.change", f"name={name}")
-    if not result.returncode:
-        # Rex can return success for an unavailable theme without selecting it.
-        print(f"Requested Rex theme: {name}")
-    elif palette_path:
+    if selection:
+        result = action(*selection)
+        if not result.returncode:
+            print(f"Requested Rex theme: {name}")
+            return
+    if palette_path:
         result = action("client.theme.import", f"path={palette_path}")
         if result.returncode:
             print(f"Rex theme import failed: {(result.stderr or result.stdout).strip()}", file=sys.stderr)
@@ -336,8 +362,8 @@ def switch_theme(scheme, theme):
         failed = True
 
     try:
-        update_rex(terminal_name, mode, palette_path)
-    except (OSError, subprocess.SubprocessError) as error:
+        update_rex(terminal_name, mode, palette_path, exact=theme.get("rex_exact", False))
+    except (OSError, ValueError, plistlib.InvalidFileException, subprocess.SubprocessError) as error:
         print(f"Rex theme skipped: {error}", file=sys.stderr)
 
     print(f"\nTheme switch incomplete: {scheme}" if failed else f"\nTheme switched to: {scheme}")

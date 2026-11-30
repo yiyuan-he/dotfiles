@@ -204,6 +204,7 @@
     "ghostty": "Modus Operandi",
     "nvim": "modus",
     "background": "light",
+    "rex_exact": true,
     "nvim_modus_variant": "default",
     "colors": {
       "bg+": "#bdbdbd", "bg": "#ffffff", "spinner": "#721045", "hl": "#a60000",
