@@ -302,6 +302,94 @@
       "badgeRemoved": "#8f1313"
     }
   },
+  "modus-vivendi": {
+    "ghostty": "Modus Vivendi",
+    "nvim": "modus",
+    "rex_exact": true,
+    "nvim_modus_variant": "default",
+    "colors": {
+      "bg+": "#5a5a5a", "bg": "#000000", "spinner": "#feacd0", "hl": "#ff5f59",
+      "fg": "#ffffff", "header": "#2fafff",
+      "marker": "#00d3d0",
+      "border": "#646464"
+    },
+    "hunk": {
+      "addedBg": "#00381f",
+      "addedContentBg": "#034f2f",
+      "addedSignColor": "#a0e0a0",
+      "badgeAdded": "#a0e0a0",
+      "removedBg": "#4f1119",
+      "removedContentBg": "#781a1f",
+      "removedSignColor": "#ffbfbf",
+      "badgeRemoved": "#ffbfbf"
+    }
+  },
+  "modus-vivendi-tinted": {
+    "ghostty": "Modus Vivendi Tinted",
+    "nvim": "modus",
+    "rex_exact": true,
+    "nvim_modus_variant": "tinted",
+    "colors": {
+      "bg+": "#555a66", "bg": "#0d0e1c", "spinner": "#feacd0", "hl": "#ff6b55",
+      "fg": "#ffffff", "header": "#2fafff",
+      "marker": "#6ae4b9",
+      "border": "#646464"
+    },
+    "hunk": {
+      "addedBg": "#003a2f",
+      "addedContentBg": "#035542",
+      "addedSignColor": "#a0e0a0",
+      "badgeAdded": "#a0e0a0",
+      "removedBg": "#4f1127",
+      "removedContentBg": "#781a3a",
+      "removedSignColor": "#ffbfbf",
+      "badgeRemoved": "#ffbfbf"
+    }
+  },
+  "modus-vivendi-deuteranopia": {
+    "ghostty": "Modus Vivendi Deuteranopia",
+    "nvim": "modus",
+    "rex_exact": true,
+    "nvim_modus_variant": "deuteranopia",
+    "colors": {
+      "bg+": "#2a2a6a", "bg": "#000000", "spinner": "#feacd0", "hl": "#d4d48f",
+      "fg": "#ffffff", "header": "#2fafff",
+      "marker": "#c4d5ff",
+      "border": "#646464"
+    },
+    "hunk": {
+      "addedBg": "#003066",
+      "addedContentBg": "#0f4a77",
+      "addedSignColor": "#c4d5ff",
+      "badgeAdded": "#c4d5ff",
+      "removedBg": "#3d3d00",
+      "removedContentBg": "#555500",
+      "removedSignColor": "#d4d48f",
+      "badgeRemoved": "#d4d48f"
+    }
+  },
+  "modus-vivendi-tritanopia": {
+    "ghostty": "Modus Vivendi Tritanopia",
+    "nvim": "modus",
+    "rex_exact": true,
+    "nvim_modus_variant": "tritanopia",
+    "colors": {
+      "bg+": "#003c52", "bg": "#000000", "spinner": "#feacd0", "hl": "#ff6740",
+      "fg": "#ffffff", "header": "#2fafff",
+      "marker": "#9fdfdf",
+      "border": "#646464"
+    },
+    "hunk": {
+      "addedBg": "#004254",
+      "addedContentBg": "#004f7f",
+      "addedSignColor": "#9fdfdf",
+      "badgeAdded": "#9fdfdf",
+      "removedBg": "#4f1119",
+      "removedContentBg": "#781a1f",
+      "removedSignColor": "#ffbfbf",
+      "badgeRemoved": "#ffbfbf"
+    }
+  },
   "melange-dark": {
     "ghostty": "Melange Dark",
     "nvim": "melange",

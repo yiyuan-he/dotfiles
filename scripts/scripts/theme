@@ -115,7 +115,22 @@ def render_fzf(config, colors):
 def render_nvim(config, scheme, mode, *, modus_variant=None, gruvbox_contrast=None):
     config = re.sub(r'vim\.o\.background = "[^"]*"', f'vim.o.background = "{mode}"', config)
     if modus_variant:
-        config = re.sub(r'modus_operandi = "[^"]*"', f'modus_operandi = "{modus_variant}"', config)
+        family = "modus_operandi" if mode == "light" else "modus_vivendi"
+        config = re.sub(r'\bstyle = "modus_(?:operandi|vivendi)"', f'style = "{family}"', config)
+
+        def render_variants(match):
+            assignment = f'{family} = "{modus_variant}"'
+            variants, count = re.subn(
+                rf'\b{family}\s*=\s*(?:"[^"]*"|\'[^\']*\')', assignment, match[1].strip(),
+            )
+            if not count:
+                variants = f"{variants.rstrip(',')}, {assignment}"
+            return f"variants = {{ {variants} }}"
+
+        config = re.sub(
+            r"\bvariants\s*=\s*\{([^{}]*\bmodus_(?:operandi|vivendi)\s*=[^{}]*)\}",
+            render_variants, config,
+        )
     if gruvbox_contrast:
         setting = f"vim.g.gruvbox_contrast_{mode}"
         assignment = f'{setting} = "{gruvbox_contrast}"'
