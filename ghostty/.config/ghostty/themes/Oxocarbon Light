@@ -1,0 +1,23 @@
+# Palette source: https://github.com/nyoom-engineering/oxocarbon.nvim
+palette = 0=#ebebeb
+palette = 1=#9f1853
+palette = 2=#198038
+palette = 3=#8e6a00
+palette = 4=#0f62fe
+palette = 5=#673ab7
+palette = 6=#007d79
+palette = 7=#37474f
+palette = 8=#525252
+palette = 9=#ee5396
+palette = 10=#42be65
+palette = 11=#ff6f00
+palette = 12=#4589ff
+palette = 13=#be95ff
+palette = 14=#08bdba
+palette = 15=#161616
+background = #ffffff
+foreground = #37474f
+cursor-color = #37474f
+cursor-text = #ffffff
+selection-background = #d5d5d5
+selection-foreground = #37474f

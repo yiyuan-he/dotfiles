@@ -1,0 +1,24 @@
+# Adapted from the Mac Classic Vim theme by Drew Neil.
+# https://github.com/nelstrom/vim-mac-classic-theme (public domain)
+palette = 0=#000000
+palette = 1=#d51015
+palette = 2=#007b22
+palette = 3=#966900
+palette = 4=#0000a2
+palette = 5=#6e79f1
+palette = 6=#318495
+palette = 7=#efefef
+palette = 8=#808080
+palette = 9=#990000
+palette = 10=#00bc41
+palette = 11=#ffce77
+palette = 12=#0066ff
+palette = 13=#e18ac7
+palette = 14=#c6deff
+palette = 15=#ffffff
+background = #ffffff
+foreground = #000000
+cursor-color = #3c4c72
+cursor-text = #ffffff
+selection-background = #c6deff
+selection-foreground = #000000

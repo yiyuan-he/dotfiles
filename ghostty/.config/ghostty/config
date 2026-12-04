@@ -1,5 +1,5 @@
 # Font
-theme = "Modus Operandi"
+theme = "Dracula"
 font-family = "0xProto"
 keybind = shift+enter=text:\n
 
