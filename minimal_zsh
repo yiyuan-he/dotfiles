@@ -26,11 +26,11 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS \
                          --ansi \
                          --layout=reverse \
                          --border=none \
-    --color=bg+:#44475a,bg:#282a36,spinner:#ff79c6,hl:#ff5555 \
-    --color=fg:#f8f8f2,header:#bd93f9,info:#bd93f9,pointer:#ff5555 \
-    --color=marker:#8be9fd,fg+:#f8f8f2,prompt:#ff5555,hl+:#ff5555 \
-    --color=selected-bg:#44475a \
-    --color=border:#6272a4,label:#f8f8f2"
+    --color=bg+:#d9d3ce,bg:#f1f1f1,spinner:#904180,hl:#bf0021 \
+    --color=fg:#54433a,header:#465aa4,info:#465aa4,pointer:#bf0021 \
+    --color=marker:#3d6568,fg+:#54433a,prompt:#bf0021,hl+:#bf0021 \
+    --color=selected-bg:#d9d3ce \
+    --color=border:#a98a78,label:#54433a"
 
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)

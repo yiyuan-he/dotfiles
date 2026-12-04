@@ -181,6 +181,7 @@ require("lazy").setup({
 
   -- Colorschemes
   { "Mofiqul/dracula.nvim", lazy = true },
+  { "savq/melange-nvim", lazy = true },
   { "gbprod/nord.nvim", lazy = false, priority = 1000, opts = {} },
   { "cocopon/iceberg.vim" },
   { "morhetz/gruvbox", lazy = false, priority = 1000 },
@@ -217,8 +218,8 @@ require("lazy").setup({
 -- ============================================================================
 vim.g.material_style = "oceanic"
 vim.g.seoul256_srgb = 1 -- use standard xterm hex values so bg matches terminal
-vim.o.background = "dark"
-vim.cmd.colorscheme("dracula")
+vim.o.background = "light"
+vim.cmd.colorscheme("melange")
 
 -- ============================================================================
 -- Keymaps
